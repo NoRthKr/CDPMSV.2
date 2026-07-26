@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Luxury Spa Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>AURA</h2>
+                <span>Luxury Spa PMS</span>
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li class="active" data-target="dashboard">
+                        <span class="nav-icon">📊</span> Dashboard
+                    </li>
+                    <li data-target="appointments">
+                        <span class="nav-icon">📅</span> Appointments
+                    </li>
+                    <li data-target="guests">
+                        <span class="nav-icon">👤</span> Guests & Profiles
+                    </li>
+                    <li data-target="therapists" id="nav-therapists">
+                        <span class="nav-icon">🌿</span> Therapists
+                    </li>
+                    <li data-target="inventory">
+                        <span class="nav-icon">📦</span> Inventory & Stock
+                    </li>
+                    <li data-target="reports">
+                        <span class="nav-icon">📈</span> Reports & Analytics
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <p>&copy; 2026 Aura Spa Systems</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header Bar -->
+            <header class="top-bar">
+                <div class="header-title">
+                    <h1 id="page-title">Dashboard</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-gold" id="new-booking-btn">+ New Booking</button>
+                    <div class="user-profile">
+                        <span class="avatar">AS</span>
+                        <span class="admin-name">Front Desk</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic Views Container -->
+            <div class="content-viewport">
+                
+                <!-- Dashboard View -->
+                <section id="dashboard" class="view-section active">
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <h3>Today's Appointments</h3>
+                            <p class="metric-value">14</p>
+                            <span class="metric-trend positive">+12% from yesterday</span>
+                        </div>
+                        <div class="metric-card">
+                            <h3>Active Guests</h3>
+                            <p class="metric-value">6</p>
+                            <span class="metric-trend">Currently checked-in</span>
+                        </div>
+                        <div class="metric-card">
+                            <h3>Therapists Available</h3>
+                            <p class="metric-value">8 / 10</p>
+                            <span class="metric-trend">On duty now</span>
+                        </div>
+                        <div class="metric-card">
+                            <h3>Daily Revenue</h3>
+                            <p class="metric-value">$2,450</p>
+                            <span class="metric-trend positive">+8% target met</span>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="card schedule-overview">
+                            <h3>Recent Schedule</h3>
+                            <div class="table-responsive">
+                                <table class="luxury-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Time</th>
+                                            <th>Guest</th>
+                                            <th>Treatment</th>
+                                            <th>Therapist</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="dashboard-schedule-body">
+                                        <!-- Populated via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card quick-actions-panel">
+                            <h3>Quick Actions</h3>
+                            <div class="action-buttons">
+                                <button class="btn-outline">Register Walk-In</button>
+                                <button class="btn-outline">Assign Room</button>
+                                <button class="btn-outline">Generate Daily Report</button>
+                                <button class="btn-outline">Restock Alert Log</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Appointments View -->
+                <section id="appointments" class="view-section">
+                    <div class="card">
+                        <div class="section-header-flex">
+                            <h3>Appointment Management</h3>
+                            <button class="btn-gold">Filter Calendar</button>
+                        </div>
+                        <p class="section-desc">Comprehensive schedule overview and booking registry.</p>
+                        <div class="placeholder-box">
+                            <p>Interactive calendar module loading...</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Guests View -->
+                <section id="guests" class="view-section">
+                    <div class="card">
+                        <h3>Guest Profiles & Preferences</h3>
+                        <p class="section-desc">Manage VIP tiers, medical intake forms, and past visit histories.</p>
+                        <div class="placeholder-box">
+                            <p>Guest directory database placeholder.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Therapists View -->
+                <section id="therapists" class="view-section">
+                    <div class="card-header-flex mb-20">
+                        <div>
+                            <h3>Therapist Status & Roster</h3>
+                            <p class="section-desc">Real-time monitoring of therapist availability, active treatments, and daily queue.</p>
+                        </div>
+                        <div class="therapist-filters">
+                            <button class="btn-outline filter-btn active" data-filter="all">All Staff</button>
+                            <button class="btn-outline filter-btn" data-filter="Available">Available</button>
+                            <button class="btn-outline filter-btn" data-filter="Busy">Busy</button>
+                            <button class="btn-outline filter-btn" data-filter="Break">Break</button>
+                        </div>
+                    </div>
+
+                    <!-- Therapist Cards Container -->
+                    <div id="therapists-grid" class="therapists-grid">
+                        <!-- Rendered dynamically via app.js -->
+                    </div>
+                </section>
+
+                <!-- Inventory View -->
+                <section id="inventory" class="view-section">
+                    <div class="card">
+                        <h3>Spa Inventory & Aromatherapy Stocks</h3>
+                        <p class="section-desc">Monitor essential oils, linens, and retail products.</p>
+                        <div class="placeholder-box">
+                            <p>Stock management matrix placeholder.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Reports View -->
+                <section id="reports" class="view-section">
+                    <div class="card">
+                        <h3>Financial & Operational Reports</h3>
+                        <p class="section-desc">Analyze revenue distribution, peak hours, and staff performance.</p>
+                        <div class="placeholder-box">
+                            <p>Analytics visualization charts placeholder.</p>
+                        </div>
+                    </div>
+                </section>
+              <!-- Treatment Library View -->
+               <section id="treatments" class="view-section">
+                  <div class="card-header-flex mb-20">
+        <div>
+            <h3>Luxury Treatment Library</h3>
+            <p class="section-desc">Explore our signature therapies, botanical facials, and wellness rituals.</p>
+        </div>
+        <div class="treatment-controls">
+            <input type="text" id="treatment-search" class="search-input" placeholder="Search treatments...">
+            <div class="treatment-filters" id="category-filters">
+                <button class="btn-outline filter-btn active" data-category="all">All</button>
+                <button class="btn-outline filter-btn" data-category="Massage">Massage</button>
+                <button class="btn-outline filter-btn" data-category="Facial">Facial</button>
+                <button class="btn-outline filter-btn" data-category="Body">Body</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Treatment Cards Grid Container -->
+    <div id="treatments-grid" class="treatments-grid">
+        <!-- Rendered dynamically via app.js -->
+    </div>
+</section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
